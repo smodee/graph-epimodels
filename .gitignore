@@ -205,3 +205,42 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Scientific computing
+*.npz
+*.hdf5
+*.h5
+*.mat
+
+# Simulation outputs
+results/
+simulations/
+output/
+figures/
+plots/
+
+# Large data files
+*.csv
+*.dat
+data/
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
