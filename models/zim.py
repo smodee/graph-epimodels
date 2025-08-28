@@ -17,10 +17,10 @@ import numpy as np
 from typing import Optional, Dict, Any, Tuple, Union
 import numba
 
-from ..core.base import EpidemicProcess, NodeState
-from ..core.events import SimpleGillespie, PerformanceGillespie
-from ..core.utils import validate_epidemic_parameters, validate_node_list
-from ..graphs.lattice import SquareLattice
+from core.base import EpidemicProcess, NodeState
+from core.events import SimpleGillespie, PerformanceGillespie
+from core.utils import validate_epidemic_parameters, validate_node_list
+from graphs.lattice import SquareLattice
 
 
 @numba.jit(nopython=True, cache=True)
@@ -175,6 +175,10 @@ class ZIMProcess(EpidemicProcess):
         else:
             # Zombie loses - gets killed
             self._zombie_loses(zombie_node)
+
+        # Update time and step count
+        self.time += dt
+        self.step_count += 1
         
         return dt
     
@@ -356,6 +360,10 @@ class FastZIMProcess(ZIMProcess):
             self._zombie_wins(zombie_node)
         else:
             self._zombie_loses(zombie_node)
+
+        # Update time and step count
+        self.time += dt
+        self.step_count += 1
         
         return dt
 
@@ -392,8 +400,8 @@ def create_zim_simulation(width: int, height: int,
         >>> results = zim.run_simulation(max_time=100)
         >>> print(f"Survival: {zim.has_escaped()}")
     """
-    from ..graphs.lattice import create_square_lattice
-    from ..core.utils import create_rng
+    from graphs.lattice import create_square_lattice
+    from core.utils import create_rng
     
     # Create lattice
     optimized_lattice = width * height > 100000

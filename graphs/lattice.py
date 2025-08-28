@@ -10,8 +10,8 @@ import numpy as np
 from typing import Optional, Tuple, Union, List
 import numba
 
-from ..core.base import EpidemicGraph, BoundaryCondition
-from ..core.utils import (
+from core.base import EpidemicGraph, BoundaryCondition
+from core.utils import (
     coord_to_index, index_to_coord, validate_lattice_size,
     get_boundary_indices, apply_periodic_boundary
 )

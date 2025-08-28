@@ -23,14 +23,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 try:
-    from epidemic_models.core import (
+    from core import (
         create_rng, timer, PerformanceMonitor,
         compute_survival_probability, NodeState
     )
-    from epidemic_models.graphs.lattice import (
+    from graphs.lattice import (
         create_square_lattice, create_torus, SquareLattice
     )
-    from epidemic_models.models.zim import (
+    from models.zim import (
         create_zim_simulation, run_survival_analysis, ZIMProcess
     )
 except ImportError as e:
